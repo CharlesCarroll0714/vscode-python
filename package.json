@@ -391,6 +391,16 @@
                 "category": "Python",
                 "command": "python.installJupyter",
                 "title": "%python.command.python.installJupyter.title%"
+            },
+            {
+                "category": "Python",
+                "command": "python.createRunConfiguration",
+                "title": "Create Run Configuration for Python File"
+            },
+            {
+                "category": "Python",
+                "command": "python.editRunConfiguration",
+                "title": "Edit Run Configurations"
             }
         ],
         "configuration": {
@@ -1381,6 +1391,18 @@
                     "command": "python.viewOutput",
                     "title": "%python.command.python.viewOutput.title%",
                     "when": "!virtualWorkspace && shellExecutionSupported"
+                },
+                {
+                    "category": "Python",
+                    "command": "python.createRunConfiguration",
+                    "title": "Create Run Configuration for Python File",
+                    "when": "!virtualWorkspace && shellExecutionSupported && editorLangId == python"
+                },
+                {
+                    "category": "Python",
+                    "command": "python.editRunConfiguration",
+                    "title": "Edit Run Configurations",
+                    "when": "!virtualWorkspace && shellExecutionSupported"
                 }
             ],
             "editor/content": [
@@ -1421,6 +1443,11 @@
                     "when": "resourceLangId == python && !virtualWorkspace && shellExecutionSupported"
                 },
                 {
+                    "command": "python.createRunConfiguration",
+                    "group": "Python",
+                    "when": "resourceLangId == python && !virtualWorkspace && shellExecutionSupported"
+                },
+                {
                     "command": "python.execSelectionInDjangoShell",
                     "group": "Python",
                     "when": "editorHasSelection && editorLangId == python && python.isDjangoProject && !virtualWorkspace && shellExecutionSupported"
@@ -1453,6 +1480,11 @@
             "explorer/context": [
                 {
                     "command": "python.execInTerminal",
+                    "group": "Python",
+                    "when": "resourceLangId == python && !virtualWorkspace && shellExecutionSupported"
+                },
+                {
+                    "command": "python.createRunConfiguration",
                     "group": "Python",
                     "when": "resourceLangId == python && !virtualWorkspace && shellExecutionSupported"
                 }

@@ -22,6 +22,7 @@ import { IExtensionActivationService, IExtensionSingleActivationService } from '
 import { TerminalIndicatorPrompt } from './envCollectionActivation/indicatorPrompt';
 import { TerminalDeactivateService } from './envCollectionActivation/deactivateService';
 import { ShellIntegrationDetectionService } from './envCollectionActivation/shellIntegrationService';
+import { registerTypes as registerRunConfigTypes } from './codeExecution/runConfig/serviceRegistry';
 
 export function registerTypes(serviceManager: IServiceManager): void {
     serviceManager.addSingleton<ICodeExecutionHelper>(ICodeExecutionHelper, CodeExecutionHelper);
@@ -56,4 +57,7 @@ export function registerTypes(serviceManager: IServiceManager): void {
     );
 
     serviceManager.addBinding(ITerminalEnvVarCollectionService, IExtensionActivationService);
+
+    // 注册运行配置服务
+    registerRunConfigTypes(serviceManager);
 }

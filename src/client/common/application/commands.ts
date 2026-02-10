@@ -109,4 +109,6 @@ export interface ICommandNameArgumentTypeMapping extends ICommandNameWithoutArgu
     ];
     ['cursorEnd']: [];
     ['python-envs.createTerminal']: [undefined | Uri];
+    [Commands.Create_Run_Configuration]: [undefined | Uri];
+    [Commands.Edit_Run_Configuration]: [undefined | Uri];
 }

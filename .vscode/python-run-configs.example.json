@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "configurations": {
+    "src/main.py": {
+      "name": "Run main.py",
+      "program": "${workspaceFolder}/src/main.py",
+      "args": ["--debug", "--config", "config.json"],
+      "env": {
+        "API_KEY": "dev-key-123",
+        "DATABASE_URL": "sqlite:///dev.db",
+        "DEBUG": "true"
+      },
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "pythonPath": "${workspaceFolder}/.venv/bin/python",
+      "justMyCode": true,
+      "redirectOutput": true
+    },
+    "scripts/data_processor.py": {
+      "name": "Run data processor",
+      "program": "${workspaceFolder}/scripts/data_processor.py",
+      "args": ["--input", "data/input.csv", "--output", "data/output.csv"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      },
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    "tests/test_runner.py": {
+      "name": "Run test runner",
+      "program": "${workspaceFolder}/tests/test_runner.py",
+      "args": ["-v", "--coverage"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  }
+}
